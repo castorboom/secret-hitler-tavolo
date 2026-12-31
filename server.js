@@ -16,6 +16,9 @@ const server = http.createServer((req, res) => {
   let rel = decodeURIComponent(pathname);
   if (rel.endsWith('/')) rel += 'index.html';
   if (!path.extname(rel)) rel += '.html';
+  if (['/board.html', '/gioca.html'].includes(rel) || new URL(req.url, 'http://x').searchParams.has('room')) {
+    res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  }
   const file = path.join(PUBLIC, rel);
   if (!file.startsWith(PUBLIC + path.sep)) { res.statusCode = 403; return res.end(); }
   fs.readFile(file, (err, data) => {

@@ -2,10 +2,12 @@
 
 <img src="public/img/logo512.png" alt="" width="120">
 
-# Secret Hitler · al tavolo
+# Secret Hitler in italiano · Gioca dal vivo con gli amici
 
 **Il gioco di deduzione sociale per 5–10 persone, in italiano, da giocare nella stessa stanza.**<br>
-Ogni telefono è un controller segreto, la TV o il tablet è la plancia.
+Versione non ufficiale per giocare in presenza. Ogni telefono mostra il ruolo e raccoglie il voto in segreto. La plancia è condivisa su tablet o TV.
+
+**[Gioca subito](https://secrethitler.laurice.it/)** (salvo disponibilità) · **[Sito del progetto](https://castorboom.github.io/secret-hitler-tavolo/)** · **[Regolamento in italiano](https://github.com/castorboom/secret-hitler-tavolo/wiki/Regole-in-breve)** · **[Installazione locale](https://github.com/castorboom/secret-hitler-tavolo/wiki/Self-hosting)**
 
 [![Deploy con Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo&project-name=secret-hitler-tavolo&repository-name=secret-hitler-tavolo&env=LEGAL_NAME%2CLEGAL_EMAIL&envDescription=Titolare%20del%20trattamento%20mostrato%20in%20Privacy%20e%20Cookie%20policy%3A%20nome%20o%20ragione%20sociale%20%28LEGAL_NAME%29%20ed%20email%20di%20contatto%20%28LEGAL_EMAIL%29.&envLink=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo%2Fwiki%2FPrivacy-e-conformit%C3%A0-UE&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
@@ -22,7 +24,7 @@ Ogni telefono è un controller segreto, la TV o il tablet è la plancia.
   <img src="docs/screenshots/board-game.png" alt="La plancia sulla TV durante una votazione: leggi liberali e fasciste, giocatori intorno al tavolo" width="100%">
 </p>
 
-Per giocare dal vivo senza installare nulla, puoi usare [secrethitler.laurice.it](https://secrethitler.laurice.it/), salvo disponibilità del servizio.
+**In English** · An unofficial Italian companion app for playing Secret Hitler in person with 5–10 people. Use phones for hidden roles and voting, and a shared tablet or TV for the board. [Self-hosting guide in Italian](https://github.com/castorboom/secret-hitler-tavolo/wiki/Self-hosting).
 
 ## Perché questa versione
 
