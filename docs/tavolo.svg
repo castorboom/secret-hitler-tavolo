@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 500" fill="#f6efdb">
+  <defs>
+    <g id="card">
+      <rect width="206" height="300" rx="13" stroke="#212525" stroke-width="4" fill="currentColor"/>
+      <rect x="10" y="10" width="186" height="280" rx="7" stroke="#f6efdb" stroke-width="2" fill="none"/>
+      <path d="M23 33H91L103 21L115 33H183M23 267H91L103 279L115 267H183" stroke="#f6efdb" stroke-width="3" fill="none"/>
+      <path d="M103 42 110 50 103 58 96 50ZM103 242 110 250 103 258 96 250Z"/>
+    </g>
+    <path id="ray" d="M103 63V88M103 212V237" stroke="#efbc78" stroke-width="3"/>
+  </defs>
+  <g transform="translate(52 112) rotate(-17 103 150)" color="#21616d">
+    <use href="#card"/>
+    <path d="M34 99H171V186H88L53 215V186H34Z"/>
+    <path d="M52 121H151M52 142H128M52 163H142" stroke="currentColor" stroke-width="9"/>
+  </g>
+  <g transform="translate(282 112) rotate(17 103 150)" color="#9b3423">
+    <use href="#card"/>
+    <path d="M87 156a38 38 0 1 1 32 0l16 56H71Z"/>
+  </g>
+  <g transform="translate(167 60) rotate(-4 103 150)" color="#212525">
+    <use href="#card"/>
+    <use href="#ray"/><use href="#ray" transform="rotate(18 103 150)"/><use href="#ray" transform="rotate(-18 103 150)"/>
+    <use href="#ray" transform="rotate(36 103 150)"/><use href="#ray" transform="rotate(-36 103 150)"/>
+    <path d="M19 150Q103 59 187 150Q103 241 19 150"/>
+    <circle cx="103" cy="150" r="36" fill="#e05b39"/>
+    <circle cx="103" cy="150" r="23" fill="currentColor"/>
+    <circle cx="110" cy="142" r="7"/>
+  </g>
+  <g stroke="#212525" stroke-width="4">
+    <g transform="translate(103 341) rotate(-9 80 54)">
+      <rect width="160" height="108" rx="8"/><rect x="9" y="9" width="142" height="90" rx="3" stroke-width="2"/>
+      <path d="M47 54L69 76L115 30" fill="none" stroke="#21616d" stroke-width="15"/>
+    </g>
+    <g transform="translate(261 351) rotate(9 80 54)">
+      <rect width="160" height="108" rx="8"/><rect x="9" y="9" width="142" height="90" rx="3" stroke-width="2"/>
+      <path d="M56 30L104 78M56 78L104 30" stroke="#ae3922" stroke-width="15"/>
+    </g>
+  </g>
+</svg>
