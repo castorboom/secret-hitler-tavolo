@@ -2,6 +2,8 @@
 
 **Si gioca dal vivo, in presenza, con 5–10 persone nella stessa stanza.** Non c’è una modalità di gioco online a distanza. Il sito distribuisce i ruoli, raccoglie i voti e aggiorna la plancia. Le discussioni avvengono al tavolo.
 
+Per giocare senza ospitare il sito puoi usare [secrethitler.laurice.it](https://secrethitler.laurice.it/), salvo disponibilità del servizio.
+
 Se qualcuno ha già aperto la partita, inquadra il QR sulla plancia. Non devi installare nulla sul telefono. Per ospitare il gioco scegli una delle due modalità seguenti.
 
 ## 1. Sul PC di casa
@@ -29,7 +31,7 @@ Internet serve per scaricare il progetto e le dipendenze. Con il server locale e
 
 Con questa opzione ogni dispositivo ha bisogno di Internet. La partita resta in presenza. Un indirizzo HTTPS è comodo anche per la funzione che mantiene acceso lo schermo.
 
-1. Apri il [README del progetto](https://github.com/castorboom/secret-hitler-tavolo#pubblica-la-tua-istanza-su-vercel-un-clic) e scegli **Deploy con Vercel** in cima alla pagina. Accedi con GitHub e scegli il nome del progetto.
+1. Apri il [README del progetto](https://github.com/castorboom/secret-hitler-tavolo#pubblica-la-tua-istanza) e scegli **Deploy con Vercel** in cima alla pagina. Accedi con GitHub e scegli il nome del progetto.
 2. Imposta `LEGAL_NAME` e `LEGAL_EMAIL` con il nome del titolare e un contatto reale. Questi due valori saranno pubblici.
 3. Collega un database Upstash Redis dal Marketplace. Per avvicinarlo alle funzioni Vercel in `fra1`, scegli Francoforte se disponibile.
 4. Controlla in **Settings → Environment Variables** che ci sia una coppia completa: `KV_REST_API_URL` e `KV_REST_API_TOKEN`, oppure `UPSTASH_REDIS_REST_URL` e `UPSTASH_REDIS_REST_TOKEN`. Mantieni i token sul server, fuori da Git e dai file pubblici.
@@ -39,7 +41,7 @@ Con questa opzione ogni dispositivo ha bisogno di Internet. La partita resta in 
 
 ## 3. Verifica e prima partita
 
-- Apri `/api?op=legal`. Su Vercel verifica che `redis` e `vercel` siano `true`. Il primo indica che il backend Redis è configurato. Per verificare la connessione crea una stanza e prova a entrarci da un altro dispositivo.
+- Apri `/api?op=legal`. Su Vercel verifica che `upstash` e `vercel` siano `true`. Il primo indica che il backend Redis è configurato. Per verificare la connessione crea una stanza e prova a entrarci da un altro dispositivo.
 - Controlla `/privacy` e `/cookie`. Prima di pubblicare, verifica che informative, fornitori, tempi di conservazione e trattamento dei dati corrispondano alla tua installazione.
 - Sul telefono scegli **Crea una stanza**. Il Game Master è facoltativo e non rientra nei 5–10 giocatori.
 - Sul tablet apri **Plancia** e inserisci il codice. Fai inquadrare il QR agli altri presenti. Verifica che i nomi compaiano sul tablet.

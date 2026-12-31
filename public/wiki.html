@@ -22,6 +22,7 @@
 </ul></aside>
 <article><h1 id="installare-secret-hitler-al-tavolo">Installare Secret Hitler al tavolo</h1>
 <p><strong>Si gioca dal vivo, in presenza, con 5–10 persone nella stessa stanza.</strong> Non c’è una modalità di gioco online a distanza. Il sito distribuisce i ruoli, raccoglie i voti e aggiorna la plancia. Le discussioni avvengono al tavolo.</p>
+<p>Per giocare senza ospitare il sito puoi usare <a href="https://secrethitler.laurice.it/">secrethitler.laurice.it</a>, salvo disponibilità del servizio.</p>
 <p>Se qualcuno ha già aperto la partita, inquadra il QR sulla plancia. Non devi installare nulla sul telefono. Per ospitare il gioco scegli una delle due modalità seguenti.</p>
 <h2 id="1-sul-pc-di-casa">1. Sul PC di casa</h2>
 <p>Ti servono Git, Node.js (consigliata la versione 24 LTS) e npm. Apri PowerShell, Terminale o una shell Linux nella cartella in cui vuoi scaricare il progetto.</p>
@@ -40,7 +41,7 @@ npm start</code></pre>
 <h2 id="2-su-vercel-con-upstash-redis">2. Su Vercel con Upstash Redis</h2>
 <p>Con questa opzione ogni dispositivo ha bisogno di Internet. La partita resta in presenza. Un indirizzo HTTPS è comodo anche per la funzione che mantiene acceso lo schermo.</p>
 <ol type="1">
-<li>Apri il <a href="https://github.com/castorboom/secret-hitler-tavolo#pubblica-la-tua-istanza-su-vercel-un-clic">README del progetto</a> e scegli <strong>Deploy con Vercel</strong> in cima alla pagina. Accedi con GitHub e scegli il nome del progetto.</li>
+<li>Apri il <a href="https://github.com/castorboom/secret-hitler-tavolo#pubblica-la-tua-istanza">README del progetto</a> e scegli <strong>Deploy con Vercel</strong> in cima alla pagina. Accedi con GitHub e scegli il nome del progetto.</li>
 <li>Imposta <code>LEGAL_NAME</code> e <code>LEGAL_EMAIL</code> con il nome del titolare e un contatto reale. Questi due valori saranno pubblici.</li>
 <li>Collega un database Upstash Redis dal Marketplace. Per avvicinarlo alle funzioni Vercel in <code>fra1</code>, scegli Francoforte se disponibile.</li>
 <li>Controlla in <strong>Settings → Environment Variables</strong> che ci sia una coppia completa: <code>KV_REST_API_URL</code> e <code>KV_REST_API_TOKEN</code>, oppure <code>UPSTASH_REDIS_REST_URL</code> e <code>UPSTASH_REDIS_REST_TOKEN</code>. Mantieni i token sul server, fuori da Git e dai file pubblici.</li>
@@ -49,7 +50,7 @@ npm start</code></pre>
 <p><strong>Redis è necessario su Vercel.</strong> La memoria delle singole funzioni non è condivisa. Se usi anche le anteprime, assegna loro un database separato. Per giocare su un server Node singolo Redis è facoltativo. Il progetto usa le API REST di Upstash.</p>
 <h2 id="3-verifica-e-prima-partita">3. Verifica e prima partita</h2>
 <ul>
-<li>Apri <code>/api?op=legal</code>. Su Vercel verifica che <code>redis</code> e <code>vercel</code> siano <code>true</code>. Il primo indica che il backend Redis è configurato. Per verificare la connessione crea una stanza e prova a entrarci da un altro dispositivo.</li>
+<li>Apri <code>/api?op=legal</code>. Su Vercel verifica che <code>upstash</code> e <code>vercel</code> siano <code>true</code>. Il primo indica che il backend Redis è configurato. Per verificare la connessione crea una stanza e prova a entrarci da un altro dispositivo.</li>
 <li>Controlla <code>/privacy</code> e <code>/cookie</code>. Prima di pubblicare, verifica che informative, fornitori, tempi di conservazione e trattamento dei dati corrispondano alla tua installazione.</li>
 <li>Sul telefono scegli <strong>Crea una stanza</strong>. Il Game Master è facoltativo e non rientra nei 5–10 giocatori.</li>
 <li>Sul tablet apri <strong>Plancia</strong> e inserisci il codice. Fai inquadrare il QR agli altri presenti. Verifica che i nomi compaiano sul tablet.</li>
