@@ -31,7 +31,7 @@ function enter(s) {
 function exit(msg) {
   if (poll) poll.stop();
   session = null; state = null; poll = null;
-  history.replaceState(null, '', '/');
+  history.replaceState(null, '', '/gioca');
   render();
   if (msg) toast(msg);
 }
@@ -51,14 +51,15 @@ function homeHTML() {
   const code = (params.get('room') || '').toUpperCase();
   const name = esc(localStorage.getItem('sh:name') || '');
   return `<div class="home">
-    <header class="brand"><div class="fan" aria-hidden="true"><img src="/img/vote-yes.png" alt=""><img src="/img/vote-no.png" alt=""></div><img class="crest" src="/img/logo512.png" alt="Secret Hitler" width="96" height="96"><h1>Secret Hitler</h1><p>5–10 giocatori · Un tavolo · Ruoli segreti</p></header>
+    <header class="brand"><div class="fan" aria-hidden="true"><img src="/img/vote-yes.png" alt=""><img src="/img/vote-no.png" alt=""></div><img class="crest" src="/img/logo512.png" alt="Secret Hitler" width="96" height="96"><h1>Secret Hitler</h1><p>Dal vivo · 5–10 persone nella stessa stanza</p></header>
     <form class="card" data-form="join">
       <h2>Entra in una stanza</h2>
+      <p class="muted">Partita in presenza, senza avversari online. Chiedi il codice a chi è al tavolo con te.</p>
       <label>Il tuo nome<input name="name" maxlength="16" autocomplete="nickname" value="${name}" required></label>
       <label>Codice stanza<input name="code" class="code" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" value="${esc(code)}" required></label>
       <button class="btn primary">Entra</button>
     </form>
-    <details class="create-room"><summary>Crea una stanza</summary>
+    <details id="crea" class="create-room" ${location.hash === '#crea' ? 'open' : ''}><summary>Crea una stanza</summary>
     <form class="card" data-form="create">
       <label>Il tuo nome<input name="name" maxlength="16" autocomplete="nickname" value="${name}" required></label>
       <label class="check"><input type="checkbox" name="gm"><span><b>Faccio il Game Master</b><br><small>Non gioco: detto io i tempi della partita. Senza Game Master i tempi li detta il gioco.</small></span></label>
@@ -66,6 +67,7 @@ function homeHTML() {
     </form>
     </details>
     <a class="btn ghost" href="/board">Apri la plancia sul tablet</a>
+    <a class="btn ghost" href="/#regole">Come si gioca</a>
     ${creditsHTML()}
   </div>`;
 }
@@ -79,7 +81,7 @@ function lobbyHTML() {
   const can = !pending && players.length >= 5 && players.length <= 10;
   const boardUrl = `${location.origin}/board?room=${pub.code}`;
   return `<div class="lobby">
-    <div class="roomcode"><small>Stanza</small><b>${pub.code}</b></div>
+    <div class="roomcode"><small>Stanza · dal vivo</small><b>${pub.code}</b></div>
     <section class="card">
       <h2>${priv.isGM ? 'Posti al tavolo' : 'Scegli il tuo posto'} <small>${seated} / ${players.length} seduti</small></h2>
       ${tableHTML(pub, priv)}

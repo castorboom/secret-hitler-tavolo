@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki · Installare Secret Hitler per giocare dal vivo</title>
+<link rel="stylesheet" href="/landing.css">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><img src="/img/logo192.png" width="38" height="38" alt="">Secret Hitler</a>
+<a href="/#regole">Come si gioca</a><a href="/gioca">Gioca</a><a class="source" href="https://github.com/castorboom/secret-hitler-tavolo">GitHub</a></nav></header>
+<main class="guide wrap">
+<aside><p class="label">Wiki · Dal vivo</p><ul>
+<li><a href="#installare-secret-hitler-al-tavolo" id="toc-installare-secret-hitler-al-tavolo">Installare Secret Hitler al tavolo</a>
+<ul>
+<li><a href="#1-sul-pc-di-casa" id="toc-1-sul-pc-di-casa">1. Sul PC di casa</a></li>
+<li><a href="#2-su-vercel-con-upstash-redis" id="toc-2-su-vercel-con-upstash-redis">2. Su Vercel con Upstash Redis</a></li>
+<li><a href="#3-verifica-e-prima-partita" id="toc-3-verifica-e-prima-partita">3. Verifica e prima partita</a></li>
+<li><a href="#4-problemi-frequenti" id="toc-4-problemi-frequenti">4. Problemi frequenti</a></li>
+<li><a href="#5-licenze-e-pubblicazione" id="toc-5-licenze-e-pubblicazione">5. Licenze e pubblicazione</a></li>
+</ul></li>
+</ul></aside>
+<article><h1 id="installare-secret-hitler-al-tavolo">Installare Secret Hitler al tavolo</h1>
+<p><strong>Si gioca dal vivo, in presenza, con 5–10 persone nella stessa stanza.</strong> Non c’è una modalità di gioco online a distanza. Il sito distribuisce i ruoli, raccoglie i voti e aggiorna la plancia. Le discussioni avvengono al tavolo.</p>
+<p>Se qualcuno ha già aperto la partita, inquadra il QR sulla plancia. Non devi installare nulla sul telefono. Per ospitare il gioco scegli una delle due modalità seguenti.</p>
+<h2 id="1-sul-pc-di-casa">1. Sul PC di casa</h2>
+<p>Ti servono Git, Node.js (consigliata la versione 24 LTS) e npm. Apri PowerShell, Terminale o una shell Linux nella cartella in cui vuoi scaricare il progetto.</p>
+<pre class="sh"><code>git clone https://github.com/castorboom/secret-hitler-tavolo.git
+cd secret-hitler-tavolo
+npm ci
+npm test
+npm start</code></pre>
+<p>Dopo i test lascia aperto il terminale. Sul PC visita <a href="http://localhost:3000">http://localhost:3000</a>. Su tablet e telefoni usa <strong>l’indirizzo di rete locale stampato dal server</strong>. Collegali allo stesso Wi-Fi del PC. Se il computer indica <code>192.168.1.20</code>, ad esempio, apri:</p>
+<ul>
+<li>Telefono: <code>http://192.168.1.20:3000/gioca</code></li>
+<li>Tablet: <code>http://192.168.1.20:3000/board</code></li>
+</ul>
+<p>Apri la plancia con l’indirizzo di rete anche se la mostri sul PC. Il QR usa quell’indirizzo e <code>localhost</code> sul telefono rimanderebbe al telefono stesso.</p>
+<p>Internet serve per scaricare il progetto e le dipendenze. Con il server locale e senza servizi esterni puoi poi giocare sulla rete di casa. <strong>Ctrl+C</strong> ferma il server. Senza Redis le stanze sono in memoria e si perdono al riavvio.</p>
+<h2 id="2-su-vercel-con-upstash-redis">2. Su Vercel con Upstash Redis</h2>
+<p>Con questa opzione ogni dispositivo ha bisogno di Internet. La partita resta in presenza. Un indirizzo HTTPS è comodo anche per la funzione che mantiene acceso lo schermo.</p>
+<ol type="1">
+<li>Apri il <a href="https://github.com/castorboom/secret-hitler-tavolo#pubblica-la-tua-istanza-su-vercel-un-clic">README del progetto</a> e scegli <strong>Deploy con Vercel</strong> in cima alla pagina. Accedi con GitHub e scegli il nome del progetto.</li>
+<li>Imposta <code>LEGAL_NAME</code> e <code>LEGAL_EMAIL</code> con il nome del titolare e un contatto reale. Questi due valori saranno pubblici.</li>
+<li>Collega un database Upstash Redis dal Marketplace. Per avvicinarlo alle funzioni Vercel in <code>fra1</code>, scegli Francoforte se disponibile.</li>
+<li>Controlla in <strong>Settings → Environment Variables</strong> che ci sia una coppia completa: <code>KV_REST_API_URL</code> e <code>KV_REST_API_TOKEN</code>, oppure <code>UPSTASH_REDIS_REST_URL</code> e <code>UPSTASH_REDIS_REST_TOKEN</code>. Mantieni i token sul server, fuori da Git e dai file pubblici.</li>
+<li>Se hai configurato le variabili dopo la prima pubblicazione, esegui <strong>Redeploy</strong>. Apri il dominio assegnato da Vercel.</li>
+</ol>
+<p><strong>Redis è necessario su Vercel.</strong> La memoria delle singole funzioni non è condivisa. Se usi anche le anteprime, assegna loro un database separato. Per giocare su un server Node singolo Redis è facoltativo. Il progetto usa le API REST di Upstash.</p>
+<h2 id="3-verifica-e-prima-partita">3. Verifica e prima partita</h2>
+<ul>
+<li>Apri <code>/api?op=legal</code>. Su Vercel verifica che <code>redis</code> e <code>vercel</code> siano <code>true</code>. Il primo indica che il backend Redis è configurato. Per verificare la connessione crea una stanza e prova a entrarci da un altro dispositivo.</li>
+<li>Controlla <code>/privacy</code> e <code>/cookie</code>. Prima di pubblicare, verifica che informative, fornitori, tempi di conservazione e trattamento dei dati corrispondano alla tua installazione.</li>
+<li>Sul telefono scegli <strong>Crea una stanza</strong>. Il Game Master è facoltativo e non rientra nei 5–10 giocatori.</li>
+<li>Sul tablet apri <strong>Plancia</strong> e inserisci il codice. Fai inquadrare il QR agli altri presenti. Verifica che i nomi compaiano sul tablet.</li>
+<li>Se scegliete i posti, tutti devono selezionarne uno. Senza posti si segue l’ordine di ingresso. Avvia la partita e tieni premuto per vedere il ruolo.</li>
+</ul>
+<h2 id="4-problemi-frequenti">4. Problemi frequenti</h2>
+<p><strong>Porta occupata (EADDRINUSE).</strong> Scegli un’altra porta. Su PowerShell:</p>
+<pre class="powershell"><code>$env:PORT = &quot;3001&quot;
+npm start</code></pre>
+<p>Su macOS e Linux:</p>
+<pre class="sh"><code>PORT=3001 npm start</code></pre>
+<p>Usa la stessa porta su tutti i dispositivi.</p>
+<p><strong>La plancia non si apre.</strong> Verifica Wi-Fi, indirizzo del PC e firewall della rete privata. Una rete ospiti può impedire ai dispositivi di comunicare.</p>
+<p><strong>La stanza sparisce su Vercel.</strong> Verifica che tutti usino lo stesso dominio, controlla il collegamento Redis e ripubblica. Le stanze scadono 24 ore dopo l’ultima scrittura.</p>
+<p><strong>Lo schermo va in standby.</strong> Su un IP locale in HTTP il browser può bloccare la funzione. Anche il risparmio energetico può impedirla.</p>
+<h2 id="5-licenze-e-pubblicazione">5. Licenze e pubblicazione</h2>
+<p>Adattamento italiano non ufficiale per uso non commerciale. Il gioco originale è di Goat, Wolf, &amp; Cabbage. Grafica da secrethitler.online. Il progetto usa CC BY-NC-SA 4.0, i font SIL OFL. Musiche ed effetti sono riservati a Il Laurice e si possono usare solo nel gioco. Consulta <a href="https://github.com/castorboom/secret-hitler-tavolo#crediti-e-licenze">crediti, condizioni e note per la pubblicazione</a>.</p></article>
+</main>
+<footer><div class="wrap"><a href="/">Secret Hitler al tavolo</a> · <a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a></div></footer>
+</body></html>

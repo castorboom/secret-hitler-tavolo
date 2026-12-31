@@ -2,18 +2,44 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#101626">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Secret Hitler</title>
-<link rel="stylesheet" href="/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Hitler al tavolo · Gioca dal vivo in italiano</title>
+<meta name="description" content="Un gioco di deduzione sociale per 5–10 amici nella stessa stanza. Ruoli segreti sul telefono, plancia condivisa e una guida per ospitare il gioco.">
+<link rel="icon" href="/img/favicon.ico">
+<script>if (new URLSearchParams(location.search).has('room')) location.replace('/gioca' + location.search);</script>
+<link rel="stylesheet" href="/landing.css">
 </head>
-<body class="phone">
-<main id="app"></main>
-<div id="toast" hidden></div>
-<script src="/common.js"></script>
-<script src="/stage.js"></script>
-<script src="/app.js"></script>
-</body>
-</html>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><img src="/img/logo192.png" width="38" height="38" alt="">Secret Hitler</a>
+<a href="#regole">Come si gioca</a><a href="/wiki">Wiki</a><a class="source" href="https://github.com/castorboom/secret-hitler-tavolo">GitHub</a></nav></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<p class="label">Dal vivo · 5–10 persone · In italiano</p>
+<h1>Secret Hitler<br><em>al tavolo</em></h1>
+<p>Si gioca <strong>dal vivo, allo stesso tavolo</strong>, non online. Il telefono custodisce il tuo ruolo. Le bugie si raccontano guardandosi negli occhi.</p>
+<div class="actions"><a class="primary" href="/gioca">Entra in partita <span>›</span></a><a href="/gioca#crea">Crea una stanza</a></div>
+<a class="board" href="/board">Apri la plancia su tablet o TV</a>
+</div>
+<div class="art" aria-hidden="true">
+<img src="/img/role-liberal-1.png" alt=""><img src="/img/role-fascist-1.png" alt=""><img src="/img/role-hitler.png" alt="">
+<img src="/img/vote-yes.png" alt=""><img src="/img/vote-no.png" alt="">
+</div>
+</section>
+<section class="rules" id="regole"><div class="wrap">
+<p class="label">Come si gioca</p><h2>Di chi ti fidi?</h2>
+<p>Riunitevi allo stesso tavolo. Non è prevista una modalità online a distanza.</p>
+<div class="steps">
+<article><h3>01　Prendi posto</h3><p>Una persona crea la stanza. Aprite la plancia sul tablet e inserite il codice. Gli altri entrano dal telefono con il QR o il codice e scoprono in segreto il proprio ruolo.</p></article>
+<article><h3>02　Vota il governo</h3><p>Il Presidente propone un Cancelliere. Discutete, poi votate in segreto. Serve la maggioranza dei sì. Dopo tre governi respinti di fila entra in vigore la prima legge del mazzo.</p></article>
+<article><h3>03　Segui le leggi</h3><p>Il Presidente pesca tre leggi e ne scarta una. Il Cancelliere sceglie quale delle due rimaste approvare. Solo loro sanno cosa hanno visto. Le versioni coincidono?</p></article>
+</div>
+<div class="teams">
+<article><img src="/img/policy-liberal.png" alt=""><div><h3>Liberali</h3>Vincete con cinque leggi liberali o eliminando Hitler.</div></article>
+<article><img src="/img/policy-fascist.png" alt=""><div><h3>Fascisti</h3>Vincete con sei leggi fasciste o se Hitler diventa Cancelliere dopo almeno tre leggi fasciste.</div></article>
+</div></div></section>
+<section class="wrap install"><div><p class="label">Ospita il gioco</p><h2>Il tuo tavolo, sul tuo server.</h2><p>Avvialo sulla rete di casa oppure pubblicalo con Vercel e Redis.</p></div><a class="primary" href="/wiki">Guida all’installazione ›</a></section>
+</main>
+<footer><div class="wrap"><a href="/privacy">Privacy</a> · <a href="/cookie">Cookie</a> · <a href="https://github.com/castorboom/secret-hitler-tavolo#crediti-e-licenze">Crediti e licenze</a>
+<p>Adattamento italiano non ufficiale e non commerciale. Secret Hitler © 2016–2021 Goat, Wolf, &amp; Cabbage · Grafica da secrethitler.online · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.it">CC BY-NC-SA 4.0</a>. Font SIL OFL. Audio © Il Laurice, tutti i diritti riservati.</p></div></footer>
+</body></html>

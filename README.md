@@ -1,5 +1,9 @@
 # Secret Hitler · al tavolo
 
+**Dal vivo, in presenza.** Per 5–10 amici seduti allo stesso tavolo. Non è prevista una modalità online a distanza. Il sito sincronizza telefoni e plancia mentre i giocatori discutono faccia a faccia.
+
+[Wiki di installazione](wiki/Home.md) · [Come si gioca](#come-si-gioca) · [Crediti e licenze](#crediti-e-licenze)
+
 [![Deploy con Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo&project-name=secret-hitler-tavolo&repository-name=secret-hitler-tavolo&env=LEGAL_NAME,LEGAL_EMAIL&envDescription=Titolare%20del%20trattamento%20mostrato%20in%20Privacy%20e%20Cookie%20policy%3A%20nome%20o%20ragione%20sociale%20(LEGAL_NAME)%20ed%20email%20di%20contatto%20(LEGAL_EMAIL).&envLink=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo%23note-legali-per-chi-pubblica&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 Versione italiana di **Secret Hitler**, il gioco di deduzione sociale per 5–10 persone, pensata per giocare
@@ -28,8 +32,8 @@ sguardo sulle prossime tre carte, esecuzione) e il **veto** dopo la quinta legge
 4. Alla rivelazione dei ruoli la carta resta nascosta: **tieni premuto** "Guarda il tuo ruolo" per vederla,
    rilasciando si nasconde subito (utile se il telefono passa di mano).
 
-Tabelloni: `/board?room=ABCD&view=tutto` (entrambe le vie), `view=leali` (liberali), `view=oscuri` (fascisti).
-Esempio: TV con `view=oscuri`, iPad con `view=leali`. Per Chromecast/AirPlay basta trasmettere la
+Tabelloni: `/board?room=ABCD&view=tutto` (entrambe le vie), `view=liberal` (liberali), `view=fascist` (fascisti).
+Esempio: TV con `view=fascist`, iPad con `view=liberal`. Per Chromecast/AirPlay basta trasmettere la
 scheda o duplicare lo schermo: la pagina è a schermata unica, senza scroll.
 
 **Schermo acceso.** Telefono e plancia richiedono al browser di evitare lo standby
@@ -68,9 +72,9 @@ Vercel, dove le stanze sparirebbero tra una richiesta e l'altra.
 ### Altrove o in locale
 
 ```bash
-npm install
-npm start        # http://localhost:3000 (stampa anche l'indirizzo in rete locale; porta da PORT)
+npm ci
 npm test
+npm start        # http://localhost:3000 (stampa anche l'indirizzo in rete locale; porta da PORT)
 ```
 
 | Variabile | Serve a |
@@ -134,7 +138,7 @@ Senza la cartella `public/audio/` il gioco usa suoni sintetizzati.
 | `lib/api.js` | API HTTP (`GET /api?op=state\|qr\|legal`, `POST /api`) |
 | `api/index.js` | Ingresso per Vercel |
 | `server.js` | Server Node autonomo |
-| `public/` | Telefono (`index.html`, `app.js`) e tabellone (`board.html`, `board.js`) |
+| `public/` | Landing (`index.html`), wiki (`wiki.html`), telefono (`gioca.html`, `app.js`) e tabellone (`board.html`, `board.js`) |
 | `public/privacy.html`, `public/cookie.html`, `public/legal.js` | Pagine legali |
 | `public/audio.js`, `public/audio/` | Audio della plancia: sintesi in tempo reale, musiche ed effetti |
 | `public/fonts/` | Font ospitati in locale, con licenza |
@@ -146,3 +150,9 @@ I segreti (ruoli, leggi in mano) non escono mai nella vista pubblica: il tabello
 
 Le pull request sono benvenute: per modifiche grandi apri prima una issue. I contributi sono accettati con
 la stessa licenza CC BY-NC-SA 4.0. Prima di aprire una PR lancia `npm test`.
+
+### Aggiornare la wiki
+
+Modifica [wiki/Home.md](wiki/Home.md) e rigenera la pagina con `sh wiki/build.sh`
+(richiede Pandoc). Includi anche `public/wiki.html` nel commit. Chi installa il
+gioco non deve eseguire questo passaggio.

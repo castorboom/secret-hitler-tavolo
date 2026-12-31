@@ -12,11 +12,11 @@ function lobbyHTML(pub) {
   const players = pub.members.filter((m) => m.id !== pub.gmId);
   const join = `${location.origin}/?room=${pub.code}`;
   return tableHTML(pub, null, `<div class="blobby">
-    <div class="qr"><img src="/api?op=qr&text=${encodeURIComponent(join)}" alt="QR per entrare"><p>Inquadra per entrare</p></div>
+    <div class="qr"><img src="/api?op=qr&text=${encodeURIComponent(join)}" alt="QR per entrare"><p>Inquadra dal tavolo</p></div>
     <div class="binfo">
       <p class="bjoin">Vai su <b>${esc(location.host)}</b> e inserisci il codice</p>
       <div class="bcode">${pub.code}</div>
-      <p class="muted">${players.length} giocatori · ne servono da 5 a 10</p>
+      <p class="muted">${players.length} giocatori · 5–10 in presenza</p>
       ${creditsHTML()}
     </div>
   </div>`);
@@ -90,7 +90,7 @@ function render() {
     <nav>${[['tutto', 'Entrambe'], ['liberal', 'Liberali'], ['fascist', 'Fascisti']].map(([k, l]) => `<button data-view="${k}" class="${view === k ? 'sel' : ''}">${l}</button>`).join('')}<button data-full aria-label="Schermo intero">⛶</button></nav>
     ${state ? `<span class="rc">Stanza <b>${state.pub.code}</b></span>` : ''}</header>`;
   let body;
-  if (!code) body = `<form class="bask"><h1>Quale stanza vuoi mostrare?</h1><input name="room" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off"><button class="btn primary">Mostra plance</button></form>`;
+  if (!code) body = `<form class="bask"><h1>Plancia per la partita dal vivo</h1><p>Per giocare in presenza, inserisci il codice del tuo tavolo. Non ci sono stanze online da cercare.</p><input name="room" maxlength="4" aria-label="Codice stanza" placeholder="ABCD" autocapitalize="characters" autocomplete="off"><button class="btn primary">Mostra plance</button></form>`;
   else if (error && !state) body = `<div class="bask"><h1>${esc(error)}</h1><a class="btn" href="/board">Cambia stanza</a></div>`;
   else if (!state) body = '<div class="bask"><h1>Connessione…</h1></div>';
   else body = state.pub.game ? gameHTML(state.pub) : lobbyHTML(state.pub);
