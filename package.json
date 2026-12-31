@@ -1,0 +1,15 @@
+{
+  "name": "secret-hitler-tavolo",
+  "version": "0.1.0",
+  "description": "Secret Hitler - gioco di ruoli nascosti per 5-10 giocatori, con telefoni come controller e TV/tablet come plance",
+  "private": true,
+  "license": "CC-BY-NC-SA-4.0",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

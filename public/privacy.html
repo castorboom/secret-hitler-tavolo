@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Informativa privacy · Secret Hitler</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="legal">
+<main>
+<p><a href="/">← Torna al gioco</a></p>
+<h1>Informativa privacy</h1>
+<p><small>Ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: 31 dicembre 2026.</small></p>
+<p class="warn" hidden>Chi gestisce questo sito non ha ancora indicato titolare e contatto (variabili <code>LEGAL_NAME</code> e <code>LEGAL_EMAIL</code>).</p>
+
+<h2>1. Titolare del trattamento</h2>
+<p><b data-legal="name">…</b>, contattabile a <a data-legal="mailto"><span data-legal="email">…</span></a>.
+Questo sito è un'istanza di un gioco open source: ogni istanza ha il proprio titolare, cioè chi la pubblica.</p>
+
+<h2>2. Quali dati trattiamo</h2>
+<table>
+<tr><th>Dato</th><th>Da dove arriva</th></tr>
+<tr><td><b>Nome di gioco</b> (max 16 caratteri)</td><td>Lo scrivi tu entrando in una stanza. Non serve il tuo vero nome: usa pure un soprannome.</td></tr>
+<tr><td><b>Dati della partita</b>: codice stanza, posto al tavolo, ruolo segreto, voti, leggi scelte, azioni, registro della partita</td><td>Si generano giocando.</td></tr>
+<tr><td><b>Identificativo e token di sessione</b> casuali</td><td>Creati dal server per riconoscere il tuo telefono nella stanza.</td></tr>
+<tr><td><b>Dati tecnici</b>: indirizzo IP, browser, data e ora delle richieste</td><td>Registrati automaticamente dal fornitore di hosting per far funzionare e proteggere il servizio.</td></tr>
+</table>
+<p>Non chiediamo email, account, posizione o dati di pagamento. Non facciamo profilazione, pubblicità né statistiche di visita, e il sito non carica script, font o contenuti da server di terzi.</p>
+
+<h2>3. Perché e su quale base giuridica</h2>
+<ul>
+<li><b>Far funzionare la partita</b> che hai chiesto di giocare (nome, dati di partita, sessione): art. 6.1.b GDPR, esecuzione del servizio richiesto.</li>
+<li><b>Sicurezza e funzionamento tecnico</b> (dati tecnici nei log): art. 6.1.f GDPR, legittimo interesse a mantenere il servizio sicuro e funzionante.</li>
+</ul>
+
+<h2>4. Per quanto tempo</h2>
+<ul>
+<li>Ogni stanza, con nomi e dati di partita, si <b>cancella da sola 24 ore dopo l'ultima modifica</b>. Non teniamo archivi delle partite.</li>
+<li>I log tecnici restano per il tempo previsto dal fornitore di hosting e poi vengono cancellati automaticamente.</li>
+<li>Sul tuo dispositivo restano alcune preferenze finché non le cancelli: vedi la <a href="/cookie">cookie policy</a>.</li>
+</ul>
+
+<h2>5. Chi vede i dati</h2>
+<ul>
+<li><b>Gli altri partecipanti della stessa stanza</b> vedono il tuo nome di gioco e le azioni pubbliche (voti a fine votazione, nomine, leggi). Il ruolo segreto lo vedono solo le persone a cui le regole del gioco lo rivelano.</li>
+<li><b>Fornitori tecnici</b>, che trattano i dati per conto del titolare come responsabili del trattamento (art. 28 GDPR):
+<ul>
+<li data-if="vercel" hidden><b>Vercel Inc.</b> (USA): hosting del sito e delle funzioni del server, che sono configurate nella regione di Francoforte (UE).</li>
+<li data-if="redis" hidden><b>Upstash Inc.</b> (USA): database temporaneo delle stanze.</li>
+<li data-if="!vercel" hidden>Il fornitore del server su cui è ospitata questa istanza.</li>
+</ul></li>
+</ul>
+<p data-if="vercel" hidden>Se un fornitore tratta dati fuori dallo Spazio Economico Europeo, il trasferimento avviene con le garanzie degli artt. 45–46 GDPR (EU-US Data Privacy Framework o Clausole Contrattuali Standard), come previsto dai rispettivi accordi sul trattamento dei dati.</p>
+<p>Non vendiamo né cediamo i dati a nessuno.</p>
+
+<h2>6. I tuoi diritti</h2>
+<p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento (artt. 15–22 GDPR) scrivendo al titolare. Per cancellare subito i tuoi dati di partita esci dalla stanza; in ogni caso spariscono dopo 24 ore.
+Hai anche diritto di proporre reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a> o all'autorità di controllo del tuo Paese UE.</p>
+
+<h2>7. Minori</h2>
+<p>Il gioco tratta temi storici e politici ed è pensato per persone di almeno 14 anni (art. 2-quinquies del Codice privacy). Sotto questa età serve il consenso di chi esercita la responsabilità genitoriale.</p>
+
+<h2>8. Modifiche</h2>
+<p>Se l'informativa cambia, la versione aggiornata e la sua data saranno su questa pagina.</p>
+</main>
+<script src="/legal.js"></script>
+</body>
+</html>
