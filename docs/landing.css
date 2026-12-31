@@ -27,7 +27,13 @@ em{font-style:normal;color:var(--rust)}
 .board{display:inline-block;text-decoration:underline;margin-top:12px;font-size:.84rem}
 .art{position:relative;aspect-ratio:1.08;isolation:isolate}
 .art:before{content:"";position:absolute;inset:1% 5% 2%;border-radius:50%;background:radial-gradient(#77261355 .85px,transparent 1px) 0 0/4px 4px,#df5939;box-shadow:0 0 0 7px var(--paper),0 0 0 8px #ae392265}
-.art img{display:block;width:100%;filter:drop-shadow(3px 12px 9px #23160852)}
+ .art{perspective:1050px}
+.art img{position:absolute;width:37%;top:17%;left:9%;transform:rotateZ(var(--angle)) rotateY(var(--tilt,0deg));filter:drop-shadow(2px 6px 2px #24140840) drop-shadow(3px 12px 9px #23160838)}
+.role-liberal-1{--angle:-17deg;--tilt:9deg}
+.art .role-fascist-1{left:54%;--angle:17deg;--tilt:-9deg}
+.art .role-hitler{left:30%;top:6%;width:40%;--angle:-4deg}
+.art .vote-yes,.art .vote-no{width:32%;top:67%;left:19%;--angle:9deg;--tilt:7deg}
+.art .vote-no{left:49%;top:69%;--angle:-8deg;--tilt:-7deg}
 .rules,footer{background:var(--ink);color:var(--paper)}
 .rules,.install{padding:68px 0}
 .rules .label{color:var(--gold)}
@@ -37,6 +43,8 @@ h3{font-size:29px}
 .steps{grid-template-columns:repeat(3,1fr)}
 .steps article{border-top:1px solid #ffffff47;padding-top:24px}
 .teams{grid-template-columns:1fr 1fr}
+.teams article{display:grid;grid-template-columns:auto 1fr;align-content:start}
+.teams img{grid-column:1/-1;width:100%;aspect-ratio:2.55;object-fit:contain;filter:drop-shadow(0 8px 7px #0005)}
 .teams span{font:64px Germania;color:#8ed2dd;border:1px solid;padding:4px 16px;border-radius:4px;transform:rotate(-5deg)}
 .teams article+article span{color:#ff997b;transform:rotate(5deg)}
 .teams h3{color:#8ed2dd;margin-bottom:6px}
@@ -58,9 +66,16 @@ footer p{max-width:920px;color:#d7d0bc}
 }
 @media(max-width:365px){.actions a{width:100%}}
 @media(prefers-reduced-motion:no-preference){
-  .art img{animation:arrive .65s cubic-bezier(.15,.7,.25,1) backwards}
+  .art img{animation:arrive .65s cubic-bezier(.15,.7,.25,1) backwards;transition:transform .35s}
+  .art img:nth-child(2){animation-delay:.08s}
+  .art img:nth-child(3){animation-delay:.16s}
+  .art img:nth-child(4){animation-delay:.24s}
+  .art img:nth-child(5){animation-delay:.32s}
+  @media(hover:hover){
+    .art img:hover{transform:translateY(-7%) rotateY(-12deg) rotateZ(var(--angle)) scale(1.05)}
+  }
 
-  @keyframes arrive{from{opacity:0;translate:0 -24px}}
+  @keyframes arrive{from{opacity:0;transform:translateY(-12%) rotateX(38deg) scale(.9)}}
 }
 .guide{display:grid;grid-template-columns:230px minmax(0,1fr);gap:7%;padding:64px 0}
 .guide aside{position:sticky;top:24px;align-self:start}
