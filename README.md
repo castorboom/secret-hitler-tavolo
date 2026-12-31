@@ -7,7 +7,7 @@
 **Il gioco di deduzione sociale per 5–10 persone, in italiano, da giocare nella stessa stanza.**<br>
 Ogni telefono è un controller segreto, la TV o il tablet è la plancia.
 
-[![Deploy con Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo&project-name=secret-hitler-tavolo&repository-name=secret-hitler-tavolo&env=LEGAL_NAME,LEGAL_EMAIL&envDescription=Titolare%20del%20trattamento%20mostrato%20in%20Privacy%20e%20Cookie%20policy%3A%20nome%20o%20ragione%20sociale%20(LEGAL_NAME)
+[![Deploy con Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo&project-name=secret-hitler-tavolo&repository-name=secret-hitler-tavolo&env=LEGAL_NAME%2CLEGAL_EMAIL&envDescription=Titolare%20del%20trattamento%20mostrato%20in%20Privacy%20e%20Cookie%20policy%3A%20nome%20o%20ragione%20sociale%20%28LEGAL_NAME%29%20ed%20email%20di%20contatto%20%28LEGAL_EMAIL%29.&envLink=https%3A%2F%2Fgithub.com%2Fcastorboom%2Fsecret-hitler-tavolo%2Fwiki%2FPrivacy-e-conformit%C3%A0-UE&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22upstash%22%2C%22productSlug%22%3A%22upstash-kv%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
 [![Licenza: CC BY-NC-SA 4.0](https://img.shields.io/badge/licenza-CC%20BY--NC--SA%204.0-e05b2b)](LICENSE)
 ![Node 18+](https://img.shields.io/badge/node-18%2B-5a9ba6)
